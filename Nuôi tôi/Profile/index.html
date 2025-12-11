@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Về Tôi - Nuôi Tôi</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="nav-container">
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">
+                    <i class="fas fa-user"></i> Về Tôi
+                </a>
+                <a href="../About-me/index.html" class="nav-link">
+                    <i class="fas fa-heart"></i> Lý Do
+                </a>
+                <a href="../Cash/index.html" class="nav-link">
+                    <i class="fas fa-qrcode"></i> Chuyển Tiền
+                </a>
+            </div>
+        </nav>
+
+        <!-- Profile Form -->
+        <div class="form-card">
+            <div class="form-header">
+                <i class="fas fa-user-circle"></i>
+                <h2>Về Tôi</h2>
+            </div>
+            <form class="profile-form" id="profileForm">
+                <div class="form-group">
+                    <label><i class="fas fa-signature"></i> Tên của tôi</label>
+                    <input type="text" id="name" placeholder="Nhập tên của bạn" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-birthday-cake"></i> Tuổi</label>
+                    <input type="number" id="age" placeholder="Nhập tuổi" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-map-marker-alt"></i> Địa chỉ</label>
+                    <input type="text" id="address" placeholder="Nhập địa chỉ" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-briefcase"></i> Nghề nghiệp</label>
+                    <input type="text" id="job" placeholder="Nhập nghề nghiệp" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-graduation-cap"></i> Học vấn</label>
+                    <input type="text" id="education" placeholder="Nhập trình độ học vấn" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-heart"></i> Sở thích</label>
+                    <textarea id="hobbies" rows="3" placeholder="Nhập sở thích của bạn" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-info-circle"></i> Giới thiệu về bản thân</label>
+                    <textarea id="bio" rows="5" placeholder="Viết một vài dòng về bản thân..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-image"></i> Ảnh đại diện (URL)</label>
+                    <input type="url" id="avatar" placeholder="https://example.com/avatar.jpg">
+                </div>
+                <button type="submit" class="btn-primary">
+                    <i class="fas fa-save"></i> Lưu Thông Tin
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="../script.js"></script>
+    <script>
+        // Load saved profile data
+        window.addEventListener('DOMContentLoaded', () => {
+            const profileData = localStorage.getItem('profileData');
+            if (profileData) {
+                const data = JSON.parse(profileData);
+                Object.keys(data).forEach(key => {
+                    const element = document.getElementById(key);
+                    if (element) element.value = data[key];
+                });
+            }
+        });
+
+        // Save profile data
+        document.getElementById('profileForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const formData = {
+                name: document.getElementById('name').value,
+                age: document.getElementById('age').value,
+                address: document.getElementById('address').value,
+                job: document.getElementById('job').value,
+                education: document.getElementById('education').value,
+                hobbies: document.getElementById('hobbies').value,
+                bio: document.getElementById('bio').value,
+                avatar: document.getElementById('avatar').value
+            };
+            
+            localStorage.setItem('profileData', JSON.stringify(formData));
+            alert('Đã lưu thông tin profile thành công!');
+        });
+    </script>
+</body>
+</html>
+

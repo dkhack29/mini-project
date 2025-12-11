@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lý Do Nên Nuôi Tôi - Nuôi Tôi</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="nav-container">
+            <div class="nav-links">
+                <a href="../Profile/index.html" class="nav-link">
+                    <i class="fas fa-user"></i> Về Tôi
+                </a>
+                <a href="index.html" class="nav-link">
+                    <i class="fas fa-heart"></i> Lý Do
+                </a>
+                <a href="../Cash/index.html" class="nav-link">
+                    <i class="fas fa-qrcode"></i> Chuyển Tiền
+                </a>
+            </div>
+        </nav>
+
+        <!-- Reasons Form -->
+        <div class="form-card">
+            <div class="form-header">
+                <i class="fas fa-heart"></i>
+                <h2>Lý Do Nên Nuôi Tôi</h2>
+            </div>
+            <form class="reasons-form" id="reasonsForm">
+                <div class="section-box">
+                    <h3><i class="fas fa-thumbs-up"></i> Ưu Điểm</h3>
+                    <div id="advantagesContainer">
+                        <div class="form-group">
+                            <label>Ưu điểm 1</label>
+                            <input type="text" class="advantage-input" placeholder="Nhập ưu điểm" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Ưu điểm 2</label>
+                            <input type="text" class="advantage-input" placeholder="Nhập ưu điểm" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Ưu điểm 3</label>
+                            <input type="text" class="advantage-input" placeholder="Nhập ưu điểm" required>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-add" id="addAdvantage">
+                        <i class="fas fa-plus"></i> Thêm Ưu Điểm
+                    </button>
+                </div>
+
+                <div class="section-box">
+                    <h3><i class="fas fa-thumbs-down"></i> Nhược Điểm</h3>
+                    <div id="disadvantagesContainer">
+                        <div class="form-group">
+                            <label>Nhược điểm 1</label>
+                            <input type="text" class="disadvantage-input" placeholder="Nhập nhược điểm" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Nhược điểm 2</label>
+                            <input type="text" class="disadvantage-input" placeholder="Nhập nhược điểm" required>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-add" id="addDisadvantage">
+                        <i class="fas fa-plus"></i> Thêm Nhược Điểm
+                    </button>
+                </div>
+
+                <div class="section-box">
+                    <h3><i class="fas fa-eye"></i> Tính Minh Bạch</h3>
+                    <div class="form-group">
+                        <label>Cam kết minh bạch</label>
+                        <textarea id="transparency" rows="4" placeholder="Mô tả tính minh bạch của bạn. Ví dụ: Tôi cam kết công khai mọi khoản chi tiêu, báo cáo định kỳ về việc sử dụng tiền hỗ trợ..." required></textarea>
+                    </div>
+                </div>
+
+                <div class="section-box">
+                    <h3><i class="fas fa-shield-alt"></i> Độ Uy Tín</h3>
+                    <div class="form-group">
+                        <label>Chứng minh uy tín</label>
+                        <textarea id="credibility" rows="4" placeholder="Mô tả độ uy tín của bạn. Ví dụ: Tôi có lịch sử làm việc minh bạch, được nhiều người tin tưởng, có thể cung cấp thông tin xác thực..." required></textarea>
+                    </div>
+                </div>
+
+                <div class="section-box">
+                    <h3><i class="fas fa-handshake"></i> Cam Kết</h3>
+                    <div id="commitmentsContainer">
+                        <div class="form-group">
+                            <label>Cam kết 1</label>
+                            <input type="text" class="commitment-input" placeholder="Nhập cam kết" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Cam kết 2</label>
+                            <input type="text" class="commitment-input" placeholder="Nhập cam kết" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Cam kết 3</label>
+                            <input type="text" class="commitment-input" placeholder="Nhập cam kết" required>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-add" id="addCommitment">
+                        <i class="fas fa-plus"></i> Thêm Cam Kết
+                    </button>
+                </div>
+
+                <button type="submit" class="btn-primary">
+                    <i class="fas fa-save"></i> Lưu Thông Tin
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="../script.js"></script>
+    <script>
+        let advantageCount = 3;
+        let disadvantageCount = 2;
+        let commitmentCount = 3;
+
+        // Add Advantage
+        document.getElementById('addAdvantage').addEventListener('click', () => {
+            advantageCount++;
+            const newInput = document.createElement('div');
+            newInput.className = 'form-group';
+            newInput.innerHTML = `
+                <label>Ưu điểm ${advantageCount}</label>
+                <input type="text" class="advantage-input" placeholder="Nhập ưu điểm" required>
+            `;
+            document.getElementById('advantagesContainer').appendChild(newInput);
+        });
+
+        // Add Disadvantage
+        document.getElementById('addDisadvantage').addEventListener('click', () => {
+            disadvantageCount++;
+            const newInput = document.createElement('div');
+            newInput.className = 'form-group';
+            newInput.innerHTML = `
+                <label>Nhược điểm ${disadvantageCount}</label>
+                <input type="text" class="disadvantage-input" placeholder="Nhập nhược điểm" required>
+            `;
+            document.getElementById('disadvantagesContainer').appendChild(newInput);
+        });
+
+        // Add Commitment
+        document.getElementById('addCommitment').addEventListener('click', () => {
+            commitmentCount++;
+            const newInput = document.createElement('div');
+            newInput.className = 'form-group';
+            newInput.innerHTML = `
+                <label>Cam kết ${commitmentCount}</label>
+                <input type="text" class="commitment-input" placeholder="Nhập cam kết" required>
+            `;
+            document.getElementById('commitmentsContainer').appendChild(newInput);
+        });
+
+        // Load saved data
+        window.addEventListener('DOMContentLoaded', () => {
+            const reasonsData = localStorage.getItem('reasonsData');
+            if (reasonsData) {
+                const data = JSON.parse(reasonsData);
+                
+                // Load advantages
+                if (data.advantages && data.advantages.length > 0) {
+                    const advantageInputs = document.querySelectorAll('.advantage-input');
+                    data.advantages.forEach((adv, index) => {
+                        if (advantageInputs[index]) {
+                            advantageInputs[index].value = adv;
+                        }
+                    });
+                }
+                
+                // Load disadvantages
+                if (data.disadvantages && data.disadvantages.length > 0) {
+                    const disadvantageInputs = document.querySelectorAll('.disadvantage-input');
+                    data.disadvantages.forEach((dis, index) => {
+                        if (disadvantageInputs[index]) {
+                            disadvantageInputs[index].value = dis;
+                        }
+                    });
+                }
+                
+                // Load commitments
+                if (data.commitments && data.commitments.length > 0) {
+                    const commitmentInputs = document.querySelectorAll('.commitment-input');
+                    data.commitments.forEach((com, index) => {
+                        if (commitmentInputs[index]) {
+                            commitmentInputs[index].value = com;
+                        }
+                    });
+                }
+                
+                if (data.transparency) document.getElementById('transparency').value = data.transparency;
+                if (data.credibility) document.getElementById('credibility').value = data.credibility;
+            }
+        });
+
+        // Save reasons data
+        document.getElementById('reasonsForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const formData = {
+                advantages: Array.from(document.querySelectorAll('.advantage-input')).map(inp => inp.value).filter(v => v),
+                disadvantages: Array.from(document.querySelectorAll('.disadvantage-input')).map(inp => inp.value).filter(v => v),
+                transparency: document.getElementById('transparency').value,
+                credibility: document.getElementById('credibility').value,
+                commitments: Array.from(document.querySelectorAll('.commitment-input')).map(inp => inp.value).filter(v => v)
+            };
+            
+            localStorage.setItem('reasonsData', JSON.stringify(formData));
+            alert('Đã lưu thông tin lý do thành công!');
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,11 @@
+{
+  "name": "mini-project",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "npm run dev --prefix \"Nuôi tôi\"",
+    "build": "npm run build --prefix \"Nuôi tôi\"",
+    "preview": "npm run preview --prefix \"Nuôi tôi\"",
+    "install:all": "npm install --prefix \"Nuôi tôi\""
+  }
+}
+
