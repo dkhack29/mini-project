@@ -72,7 +72,6 @@
 
     <script src="../script.js"></script>
     <script>
-        // Load saved profile data
         window.addEventListener('DOMContentLoaded', () => {
             const profileData = localStorage.getItem('profileData');
             if (profileData) {
@@ -84,7 +83,6 @@
             }
         });
 
-        // Save profile data
         document.getElementById('profileForm').addEventListener('submit', (e) => {
             e.preventDefault();
             const formData = {

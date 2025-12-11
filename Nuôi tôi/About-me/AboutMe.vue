@@ -81,7 +81,6 @@ export default {
 
     const loadData = () => {
       let saved = getReasonsData()
-      // Nếu chưa có dữ liệu, khởi tạo dữ liệu mẫu
       if (!saved) {
         initSampleData()
         saved = getReasonsData()
@@ -113,7 +112,6 @@ export default {
   gap: 25px;
 }
 
-/* Section box - glassmorphism style giống info-item */
 .section-box {
   width: 100%;
   padding: 20px;

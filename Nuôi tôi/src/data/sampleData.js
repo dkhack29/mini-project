@@ -1,6 +1,3 @@
-// Dữ liệu mẫu cho ứng dụng
-
-// Dữ liệu mẫu cho Profile
 export const sampleProfile = {
   name: 'Duy Anh',
   age: 18,
@@ -18,7 +15,6 @@ Tôi đang ấp ủ nhiều ý tưởng khởi nghiệp và muốn biến chúng
   financialStatus: 'Hiện tại tôi không có nợ nần gì, nhưng tài chính của tôi còn hạn chế vì vẫn đang là sinh viên. Tôi đang cần một khoản vốn để bắt đầu khởi nghiệp - có thể là chi phí mua domain, hosting, marketing, hoặc các công cụ cần thiết để phát triển dự án của mình. Mục tiêu của tôi là xây dựng một sản phẩm công nghệ hữu ích và tạo ra giá trị cho cộng đồng. Mọi sự hỗ trợ sẽ được sử dụng đúng mục đích và tôi cam kết sẽ minh bạch hoàn toàn về việc sử dụng số tiền nhận được.'
 }
 
-// Dữ liệu mẫu cho Reasons - vừa tội vừa hài hước
 export const sampleReasons = {
   advantages: [
     'Tôi là người chân thành, không bao giờ nói dối (trừ khi bạn hỏi tôi còn tiền không)',
@@ -60,7 +56,6 @@ Nếu bạn giúp đỡ tôi, tôi hứa sẽ cố gắng trả ơn bằng cách
   ]
 }
 
-// Dữ liệu mẫu cho Payment
 export const samplePayment = {
   bank: 'MB Bank',
   accountNumber: '00169999999',

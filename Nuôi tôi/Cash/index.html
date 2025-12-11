@@ -79,7 +79,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.3/qrcode.min.js"></script>
     <script src="../script.js"></script>
     <script>
-        // Load saved payment data
         window.addEventListener('DOMContentLoaded', () => {
             const paymentData = localStorage.getItem('paymentData');
             if (paymentData) {
@@ -92,7 +91,6 @@
             }
         });
 
-        // Generate QR Code
         document.getElementById('paymentForm').addEventListener('submit', (e) => {
             e.preventDefault();
             
@@ -102,21 +100,14 @@
             const transferContent = document.getElementById('transferContent').value;
             const amount = document.getElementById('amount').value;
             
-            // Create QR data string (Vietnam bank transfer format - simplified)
-            // Format: Bank|AccountNumber|AccountName|TransferContent|Amount
             let qrData = `${bank}|${accountNumber}|${accountName}|${transferContent}`;
             if (amount) {
                 qrData += `|${amount}`;
             }
             
-            // Alternative: Use VietQR format if needed
-            // For now, using simple format that works with most QR readers
-            
-            // Generate QR Code
             const canvas = document.getElementById('qrCode');
             const qrResult = document.getElementById('qrResult');
             
-            // Clear previous QR code
             const ctx = canvas.getContext('2d');
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             
@@ -134,7 +125,6 @@
                     return;
                 }
                 
-                // Display results
                 document.getElementById('displayBank').textContent = bank;
                 document.getElementById('displayAccount').textContent = accountNumber;
                 document.getElementById('displayName').textContent = accountName;
@@ -143,7 +133,6 @@
                 
                 qrResult.style.display = 'block';
                 
-                // Save payment data
                 const paymentData = {
                     bank,
                     accountNumber,
@@ -155,7 +144,6 @@
             });
         });
 
-        // Download QR Code
         document.getElementById('downloadQR').addEventListener('click', () => {
             const canvas = document.getElementById('qrCode');
             const link = document.createElement('a');

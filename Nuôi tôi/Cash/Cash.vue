@@ -52,11 +52,9 @@ export default {
     const paymentData = ref(null)
 
     const loadData = () => {
-      // Luôn khởi tạo dữ liệu mẫu để đảm bảo có dữ liệu mới nhất
       initSampleData()
       let saved = getPaymentData()
       
-      // Đảm bảo có dữ liệu
       if (!saved) {
         saved = {
           bank: 'MB Bank',

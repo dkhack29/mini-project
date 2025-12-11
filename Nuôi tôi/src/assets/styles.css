@@ -33,7 +33,6 @@ body {
     margin: 0 auto;
 }
 
-/* Form Card */
 .form-card {
     background: rgba(255, 255, 255, 0.25);
     backdrop-filter: blur(10px);
@@ -63,7 +62,6 @@ body {
     color: var(--text-primary);
 }
 
-/* Form Groups */
 .form-group {
     margin-bottom: 20px;
 }
@@ -106,7 +104,6 @@ body {
     min-height: 100px;
 }
 
-/* Section Boxes */
 .section-box {
     background: var(--bg-color);
     padding: 20px;
@@ -128,7 +125,6 @@ body {
     font-size: 22px;
 }
 
-/* Buttons */
 .btn-primary {
     background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
     color: white;
@@ -195,7 +191,6 @@ body {
     background: var(--primary-color);
 }
 
-/* QR Code Result */
 .qr-result {
     margin-top: 30px;
     padding-top: 30px;
@@ -247,7 +242,6 @@ body {
     color: var(--text-secondary);
 }
 
-/* Vue Transitions */
 .fade-enter-active,
 .fade-leave-active {
     transition: opacity 0.3s ease, transform 0.3s ease;
@@ -259,7 +253,6 @@ body {
     transform: translateY(20px);
 }
 
-/* Responsive */
 @media (max-width: 768px) {
     .container {
         padding: 10px;

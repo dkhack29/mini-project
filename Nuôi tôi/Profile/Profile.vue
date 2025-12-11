@@ -92,19 +92,16 @@ export default {
     const imageLoaded = ref(false)
 
     const handleImageError = (event) => {
-      // Nếu .jpg không tìm thấy, thử .png
       if (event.target.src && event.target.src.includes('about-me.jpg')) {
         event.target.src = '/about-me.png'
         aboutMeImage.value = '/about-me.png'
       } else if (event.target.src && event.target.src.includes('about-me.png')) {
-        // Nếu cả 2 đều không tìm thấy, ẩn phần ảnh
         showImage.value = false
       }
     }
 
     const loadData = () => {
       let saved = getProfileData()
-      // Nếu chưa có dữ liệu, khởi tạo dữ liệu mẫu
       if (!saved) {
         initSampleData()
         saved = getProfileData()
